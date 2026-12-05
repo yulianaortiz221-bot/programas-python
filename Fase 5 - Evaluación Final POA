@@ -1,0 +1,49 @@
+# ---------------------------------------------------------------
+# Universidad Nacional Abierta y a Distancia - UNAD
+# Curso: Fundamentos de Programación (213022)
+# Estudiante: yuliana Gomez Ortiz
+# Grupo:782
+# ---------------------------------------------------------------
+
+# Matriz de sesiones: [ID del Cliente, Duración (segundos), Número de clics]
+sesiones = [
+    ["C001", 250, 12],
+    ["C002", 45, 10],
+    ["C003", 120, 5],
+    ["C004", 200, 2],
+    ["C005", 181, 9],
+    ["C006", 60, 3],
+    ["C007", 180, 8],
+]
+
+
+def clasificar_compromiso(duracion, clics):
+    """Devuelve 'Alto', 'Medio' o 'Bajo' según la duración y los clics."""
+    if duracion > 180 and clics > 8:
+        return "Alto"
+    elif duracion < 60 or clics < 3:
+        return "Bajo"
+    else:
+        return "Medio"
+
+
+def mostrar_informe(matriz):
+    """Recorre la matriz e imprime el ID del cliente y su clasificación."""
+    print("INFORME DE COMPROMISO DE SESIONES")
+    print("-" * 50)
+    print(f"{'ID Cliente':<15}{'Duración (s)':<15}{'Clics':<10}{'Compromiso'}")
+    print("-" * 50)
+    for fila in matriz:
+        id_cliente = fila[0]
+        duracion = fila[1]
+        clics = fila[2]
+        nivel = clasificar_compromiso(duracion, clics)
+        print(f"{id_cliente:<15}{duracion:<15}{clics:<10}{nivel}")
+    print("-" * 50)
+
+
+def main():
+    mostrar_informe(sesiones)
+
+
+main()
